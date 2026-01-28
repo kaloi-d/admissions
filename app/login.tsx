@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
-import { View, TextInput, Button, Alert, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
+import React, { useState } from 'react';
+import { Alert, Button, StyleSheet, TextInput } from 'react-native';
 
-import { useAuth } from '@/contexts/AuthContext';
-import { ThemedView } from '@/components/themed-view';
 import { ThemedText } from '@/components/themed-text';
+import { ThemedView } from '@/components/themed-view';
+import { useAuth } from '@/contexts/AuthContext';
 
 export default function LoginScreen() {
   const [email, setEmail] = useState('');
@@ -23,7 +23,9 @@ export default function LoginScreen() {
 
   return (
     <ThemedView style={styles.container}>
-      <ThemedText type="title" style={styles.title}>Login</ThemedText>
+      <ThemedText type="title" style={styles.title}>Log In</ThemedText>
+
+      <ThemedText type="title" style={styles.inputTitle}>Username</ThemedText>
       <TextInput
         placeholder="Email"
         value={email}
@@ -32,6 +34,8 @@ export default function LoginScreen() {
         keyboardType="email-address"
         autoCapitalize="none"
       />
+
+      <ThemedText type="title" style={styles.inputTitle}>Password</ThemedText>
       <TextInput
         placeholder="Password"
         value={password}
@@ -51,14 +55,21 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   title: {
-    marginBottom: 20,
+    marginBottom: 40,
     textAlign: 'center',
+    fontSize: 30,
   },
   input: {
-    borderWidth: 1,
+    borderWidth: 2,
     padding: 10,
-    marginBottom: 10,
+    marginBottom: 40,
     borderRadius: 5,
     borderColor: '#ccc',
+    color: 'white',
+  },
+  inputTitle: {
+    marginBottom: 10,
+    textAlign: 'left',
+    fontSize: 20,
   },
 });
